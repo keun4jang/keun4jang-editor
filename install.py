@@ -14,7 +14,7 @@ BLOCK = f"""{A}
 # 릴스 편집 (reels-editor)
 - 사용자가 **"새 편집 시작"**이라고 하면: `reels-editor` 스킬을 쓴다. 지금 폴더(촬영본 폴더)를 새 편집 프로젝트로 만든다 — **항상 먼저 어떤 스타일의 편집을 원하는지 묻고**(결과물 모양·분위기·컷 속도·화면 연출), 촬영본·레퍼런스·로고·자막 등을 묻고 받아쓰기·프록시·편집기까지 준비한다.
 - 사용자가 **"편집 시작"** 또는 "편집 이어서"라고 하면: `reels-editor` 스킬을 쓴다. 하던 릴스 편집 프로젝트를 찾아 이어서 한다. 단, 지금 폴더의 `CLAUDE.md` 에 그 폴더만의 "편집 시작" 절차가 있으면 그것을 따른다.
-- 도구와 절차는 저장소 `keun4jang/reels-editor-public`에 있다. 이 컴퓨터에서는 `{KIT}`. 없으면 그 자리에 `gh repo clone keun4jang/reels-editor-public`, 있으면 `git pull --ff-only` 한 뒤 `docs/새편집시작.md` 또는 `docs/이어서.md` 를 읽고 따른다.
+- 도구와 절차는 저장소 `keun4jang/keun4jang-editor`에 있다. 이 컴퓨터에서는 `{KIT}`. 없으면 그 자리에 `gh repo clone keun4jang/keun4jang-editor`, 있으면 `git pull --ff-only` 한 뒤 `docs/새편집시작.md` 또는 `docs/이어서.md` 를 읽고 따른다.
 - 편집 과정은 프로젝트 폴더의 `작업기록.md` 에 항상 저장한다(현재 상태·기록·편집기 밖에서 만든 것의 '만드는 법'). 훅 `tools/autosave_hook.py` 가 요청·바뀐 파일을 그때그때 `작업/자동기록.md` 에 적고(중간에 꺼져도 남음) GitHub `keun4jang/New_video_edit` 에 올린다. 그래서 어떤 프로젝트든 "편집 시작"으로 이어서 할 수 있다.
 - 프리미어 작업은 "프리미어 시작"(또는 "비디오 시작")이다. "편집 시작"으로 프리미어를 열지 않는다.
 {B}"""

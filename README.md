@@ -9,7 +9,7 @@
 ## 새 컴퓨터에서 처음 한 번
 
 ```
-gh repo clone keun4jang/reels-editor-public C:\Projects\reels-editor
+gh repo clone keun4jang/keun4jang-editor C:\Projects\reels-editor
 python C:\Projects\reels-editor\install.py
 ```
 

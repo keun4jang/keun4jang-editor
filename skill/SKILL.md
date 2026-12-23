@@ -6,13 +6,13 @@ description: 촬영본으로 세로 릴스를 편집할 준비를 하고 이어�
 # 릴스 편집기 (reels-editor)
 
 긴 촬영본(토크, 강연, 인터뷰)에서 릴스 여러 개를 뽑아 브라우저 편집기에서 고치고 내보내는 시스템이다.
-도구와 절차 문서는 저장소 `keun4jang/reels-editor-public`에 있고, 이 파일은 그곳으로 안내만 한다. **절차는 항상 저장소의 문서를 읽고 따른다**(이 파일보다 저장소 문서가 최신이다).
+도구와 절차 문서는 저장소 `keun4jang/keun4jang-editor`에 있고, 이 파일은 그곳으로 안내만 한다. **절차는 항상 저장소의 문서를 읽고 따른다**(이 파일보다 저장소 문서가 최신이다).
 
 ## 1. 저장소 맞추기 (매번 먼저)
 
 `KIT` = 저장소 폴더. Windows `C:\Projects\reels-editor`, Mac·Linux `~/Projects/reels-editor`.
 
-- 없으면: `gh repo clone keun4jang/reels-editor-public <KIT>`. gh 로그인이 안 돼 있으면 사용자에게 `! gh auth login --web` 입력을 부탁한다.
+- 없으면: `gh repo clone keun4jang/keun4jang-editor <KIT>`. gh 로그인이 안 돼 있으면 사용자에게 `! gh auth login --web` 입력을 부탁한다.
 - 있으면: `git -C <KIT> pull --ff-only` (실패해도 멈추지 말고 있는 것으로 진행하고, 끝에 한 줄로 알린다).
 - 파이썬 명령은 Windows `python`, Mac `python3`.
 
