@@ -1,0 +1,127 @@
+/* 해커 테마 — body.hacker 일 때만. 편집 기능은 그대로, 겉모습과 움직이는 계기판(hacker.js)만 더한다. */
+body.hacker {
+  --g: #00ff9c; --g2: #00c97a; --gd: #0a3a26; --gdd: #04140d; --amb: #ffb000; --red: #ff3b5c; --cy: #22e6ff;
+  background: #000 !important; color: var(--g) !important;
+  font-family: "Cascadia Mono", "D2Coding", Consolas, "PTD", monospace !important;
+}
+body.hacker * { scrollbar-color: var(--gd) #000; }
+body.hacker ::selection { background: var(--g); color: #000; }
+body.hacker :root, body.hacker { accent-color: var(--g); }
+
+/* 화면 전체: 주사선 + 비네트 + 깜빡임 */
+#hxScan { display: none; }  /* 가로줄(주사선)은 영상을 가려서 끔 */
+body.hacker #hxScan { display: none !important; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px),
+              radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+  animation: hxFlicker 4s infinite steps(60); mix-blend-mode: multiply; }
+body.hacker #hxScan::after { content: ""; position: absolute; left: 0; right: 0; height: 120px; top: -120px;
+  background: linear-gradient(180deg, transparent, rgba(0,255,156,.06), transparent); animation: hxSweep 6s linear infinite; }
+@keyframes hxSweep { to { top: 100%; } }
+@keyframes hxFlicker { 0%, 97%, 100% { opacity: 1; } 98% { opacity: .85; } 99% { opacity: .95; } }
+
+/* 기본 요소 */
+body.hacker button { background: #000; color: var(--g); border: 1px solid var(--gd); border-radius: 0; text-transform: uppercase; letter-spacing: .5px; }
+body.hacker button:hover { background: var(--gdd); border-color: var(--g); box-shadow: 0 0 8px rgba(0,255,156,.5); }
+body.hacker button.primary { background: var(--g); color: #000; border-color: var(--g); box-shadow: 0 0 10px rgba(0,255,156,.6); }
+body.hacker button.danger { color: var(--red); border-color: #4a0f1b; }
+body.hacker input, body.hacker select, body.hacker textarea { background: #000; color: var(--g); border: 1px solid var(--gd); border-radius: 0; font-family: inherit; }
+body.hacker input:focus, body.hacker select:focus, body.hacker textarea:focus { outline: 1px solid var(--g); box-shadow: 0 0 6px rgba(0,255,156,.5); }
+body.hacker label, body.hacker .grid2 span, body.hacker .hint, body.hacker .empty { color: var(--g2); }
+body.hacker section, body.hacker footer, body.hacker #tlPane, body.hacker header { border-color: var(--gd) !important; }
+
+/* 머리줄 */
+body.hacker header { background: #000; position: relative; overflow: hidden; }
+body.hacker header > * { position: relative; z-index: 1; }
+body.hacker header b#appName { color: var(--g); text-shadow: 0 0 6px var(--g), 0 0 14px rgba(0,255,156,.5); letter-spacing: 2px; }
+body.hacker header b#appName::after { content: "_"; animation: hxBlink 1s steps(1) infinite; }
+@keyframes hxBlink { 50% { opacity: 0; } }
+body.hacker #srcStatus, body.hacker #saveState { color: var(--g2); }
+#hxRain { display: none; }
+body.hacker #hxRain { display: block; position: absolute; inset: 0; z-index: 0; opacity: .35; pointer-events: none; }
+#hxSys { display: none; }
+body.hacker #hxSys { display: inline-flex; gap: 12px; font-size: 11px; color: var(--g2); font-variant-numeric: tabular-nums; }
+body.hacker #hxSys b { color: var(--g); font-weight: 400; }
+body.hacker #hxSys canvas { vertical-align: middle; }
+#hxToggle { font-size: 11px; }
+
+/* 왼쪽 목록 · 탭 */
+body.hacker .paneHead, body.hacker .tabs { background: #000; border-color: var(--gd); color: var(--g); }
+body.hacker .paneHead::before { content: "> "; color: var(--amb); }
+body.hacker #reelList .reel { border-color: #062014; }
+body.hacker #reelList .reel:hover { background: var(--gdd); }
+body.hacker #reelList .reel.on { background: #031f12; border-left: 3px solid var(--g); box-shadow: inset 0 0 18px rgba(0,255,156,.15); }
+body.hacker .reel .t { color: var(--g); }
+body.hacker .reel .m { color: var(--g2); }
+body.hacker .badge { background: #000; border: 1px solid var(--gd); border-radius: 0; color: var(--g2); }
+body.hacker .badge.s1 { color: var(--amb); border-color: #5a3e00; } body.hacker .badge.s2 { color: var(--cy); border-color: #0b4a55; }
+body.hacker .tabs button { color: var(--g2); text-transform: uppercase; }
+body.hacker .tabs button.on { color: #000; background: var(--g); border-bottom: 0; }
+body.hacker .clip { background: #000; border: 1px solid var(--gd); border-radius: 0; }
+body.hacker .clip.on { border-color: var(--g); background: var(--gdd); box-shadow: 0 0 10px rgba(0,255,156,.25); }
+body.hacker .clip .txt { color: var(--g2); }
+body.hacker .subHead { color: var(--amb); text-transform: uppercase; }
+
+/* 미리보기 + 계기판 */
+body.hacker #previewPane { position: relative; background: radial-gradient(ellipse at center, #021a10 0%, #000 70%); }
+body.hacker #cv { border: 1px solid var(--g); box-shadow: 0 0 0 1px #000, 0 0 22px rgba(0,255,156,.35); }
+body.hacker #canvasWrap { position: relative; }
+body.hacker #canvasWrap::before, body.hacker #canvasWrap::after { content: ""; position: absolute; width: 22px; height: 22px; border: 2px solid var(--g); pointer-events: none; }
+body.hacker #canvasWrap::before { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+body.hacker #canvasWrap::after { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.hxCol { display: none; }
+body.hacker .hxCol { display: flex; flex-direction: column; gap: 8px; position: absolute; top: 10px; bottom: 74px; width: 210px; z-index: 3; pointer-events: none; }
+body.hacker #hxL { left: 10px; } body.hacker #hxR { right: 10px; }
+.hxBox { border: 1px solid var(--gd); background: rgba(0,10,6,.75); padding: 4px 6px 6px; }
+.hxBox .ttl { font-size: 10px; color: var(--amb); letter-spacing: 1px; display: flex; justify-content: space-between; }
+.hxBox .ttl i { color: var(--g2); font-style: normal; }
+.hxBox canvas { display: block; width: 100%; }
+.hxBox pre { margin: 0; font: 10px/1.25 "Cascadia Mono", Consolas, monospace; color: var(--g2); overflow: hidden; white-space: pre; }
+.hxBox.grow { flex: 1; min-height: 0; overflow: hidden; }
+body.hacker #transport { color: var(--g); }
+body.hacker #timeLabel { color: var(--g); text-shadow: 0 0 6px rgba(0,255,156,.6); font-variant-numeric: tabular-nums; }
+body.hacker #meter { border-color: var(--gd); border-radius: 0; }
+body.hacker #meterVal, body.hacker #monVolVal { color: var(--g2); }
+
+/* 타임라인 */
+body.hacker #tlPane, body.hacker #tlBar { background: #000; }
+body.hacker #tlBar kbd { color: var(--amb); border-color: #5a3e00; border-radius: 0; }
+body.hacker #tlInfo { color: var(--g); }
+body.hacker .tlHelp, body.hacker #tlLabels { color: var(--g2); }
+body.hacker #tlRuler { background: repeating-linear-gradient(90deg, transparent 0 9px, #062014 9px 10px); }
+body.hacker #tlRuler .tick { color: var(--g2); border-color: var(--gd); }
+body.hacker .tclip { background: #021d11; border: 1px solid var(--g); border-radius: 0; color: var(--g); box-shadow: inset 0 0 12px rgba(0,255,156,.25); }
+body.hacker .tclip span b { color: var(--amb); }
+body.hacker .tclip.sel { outline: 1px solid var(--amb); box-shadow: 0 0 12px rgba(255,176,0,.6), inset 0 0 12px rgba(0,255,156,.25); }
+body.hacker #trkA { background: #000; }
+body.hacker .tsub { background: #00110a; border-right: 1px solid var(--g2); color: var(--g); }
+body.hacker #tlHead { background: var(--red); box-shadow: 0 0 8px var(--red); }
+body.hacker #tlHead::before { border-top-color: var(--red); }
+
+/* 원본 · 받아쓰기 */
+body.hacker footer { background: #000; }
+body.hacker .seg { color: var(--g2); border-radius: 0; }
+body.hacker .seg .tc { color: #0f7a4c; }
+body.hacker .seg:hover { background: var(--gdd); color: var(--g); }
+body.hacker .seg.cur { background: #032c19; color: var(--g); box-shadow: inset 2px 0 0 var(--g); }
+body.hacker .seg.sel { background: #0b3d27; color: #fff; }
+body.hacker .seg.used { border-left-color: var(--amb); }
+body.hacker .seg mark { background: var(--amb); color: #000; }
+body.hacker .chapter { color: var(--amb); border-color: var(--gd); }
+body.hacker #srcVideo { filter: grayscale(1) sepia(1) hue-rotate(80deg) saturate(2.2) brightness(.9); border: 1px solid var(--gd); }
+body.hacker .twave { filter: hue-rotate(105deg) saturate(1.6) brightness(1.1); }
+body.hacker #nowSub { background: #000d07; border: 1px solid var(--g2); border-left: 3px solid var(--amb, #ffb000); border-radius: 0; box-shadow: 0 0 8px rgba(0,255,156,.15); }
+body.hacker #nowSub .nsHead { color: var(--g2); font-family: monospace; }
+body.hacker #nowSub .nsHead b { color: var(--amb, #ffb000); }
+body.hacker #nsKo { color: var(--g); text-shadow: 0 0 6px rgba(0,255,156,.5); }
+body.hacker #nsEn { color: var(--cy, #22e6ff); }
+body.hacker .tsub.now { background: #3a2a00; color: #ffd36a; box-shadow: inset 0 0 0 2px var(--amb, #ffb000); }
+body.hacker #nowSub textarea:focus { background: #001a0e; border-color: var(--amb); }
+body.hacker #nowSub textarea:hover { border-color: var(--gd); }
+body.hacker #nowSub.editing { box-shadow: 0 0 10px rgba(255,176,0,.35); border-color: var(--amb); }
+body.hacker #nowSub .nsTip { color: var(--g2); }
+
+/* 가만히 있어도 살아 있게: 로그 커서 깜빡임, LINK 점 맥박, 작업 상자 */
+.hxCur { color: var(--g); animation: hxBlink 1s steps(1) infinite; }
+.hxPulse { color: var(--g); display: inline-block; animation: hxPulse 2s ease-in-out infinite; }
+@keyframes hxPulse { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); text-shadow: 0 0 6px var(--g); } }
+#hxJobs { min-height: 50px; }

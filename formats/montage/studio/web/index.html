@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Morning Montage — 릴스 스튜디오</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><span></span></div>
+      <div class="brand-text">
+        <h1>Morning Montage</h1>
+        <p>몽타주 릴스 스튜디오</p>
+      </div>
+    </div>
+    <nav id="reelTabs" aria-label="릴스 고르기"></nav>
+    <div class="top-right">
+      <div id="saveState" class="save-state" title="바꿀 때마다 작업/project.json 에 저장하고 작업/backup 에 사본을 남깁니다">
+        <i class="dot"></i><span>불러오는 중</span>
+      </div>
+      <button id="btnReview" class="btn ghost" title="완성본을 레퍼런스와 나란히 재생해 확인합니다">검수</button>
+      <button id="btnPreviewRender" class="btn ghost" title="이 릴스를 절반 해상도로 빠르게 뽑아 봅니다">빠른 렌더</button>
+      <button id="btnRender" class="btn" title="이 릴스만 완성 화질(50Mbps)로 뽑습니다">이 릴스 렌더</button>
+      <button id="btnRenderAll" class="btn hot" title="5편을 차례로 완성 화질(50Mbps)로 뽑습니다">5편 모두 렌더</button>
+    </div>
+  </header>
+
+  <aside id="bin">
+    <div class="panel-head">
+      <h2>촬영본</h2>
+      <div class="seg" id="binFilter">
+        <button data-f="all" class="on">전체</button><button data-f="h">가로</button><button data-f="v">세로</button>
+      </div>
+    </div>
+    <div class="bin-tools">
+      <div class="seg" id="binCols" title="한 줄에 몇 개씩 볼지"><button data-c="1" class="on">크게</button><button data-c="2">작게</button></div>
+      <button class="btn sm" id="btnBrowser" title="촬영본 전체를 큰 화면으로 펼쳐 봅니다">⤢ 크게 펼쳐 보기</button>
+    </div>
+    <div id="mon">
+      <div id="monScreen"><video id="monVideo" muted playsinline preload="auto"></video><div id="monEmpty">촬영본을 클릭하면 여기서 미리 봅니다</div></div>
+      <div id="monBar"><div class="mark"></div><div class="used"></div><div class="head"></div></div>
+      <div class="mon-ctl">
+        <button class="ico sm" id="monPlay" title="재생 / 멈춤">▶</button>
+        <span id="monTc">--</span>
+        <button class="btn sm" id="monMark" title="지금 지점을 시작 지점으로 (I)">시작 지점 I</button>
+        <button class="btn sm hot" id="monPut" title="고른 컷에 이 촬영본을 시작 지점부터 넣습니다 (Enter)">컷에 넣기</button>
+      </div>
+    </div>
+    <p class="hint" id="binHint">썸네일 위에서 마우스를 움직이면 훑어보기, 클릭하면 위 화면에서 미리 보기, 더블클릭하면 고른 컷에 바로 넣기.</p>
+    <div id="binGrid"></div>
+  </aside>
+
+  <main id="stageWrap">
+    <div id="stage">
+      <div class="halo" aria-hidden="true"></div>
+      <div id="screen">
+        <canvas id="gl"></canvas>
+        <canvas id="ov"></canvas>
+        <div id="wipeHandle" hidden><span>레퍼런스</span></div>
+      </div>
+    </div>
+    <div id="transport">
+      <div class="tc"><span id="tcNow">00:00.00</span><em>/</em><span id="tcDur">00:00.00</span></div>
+      <div class="tbtns">
+        <button class="ico" id="btnStart" title="처음으로 (Home)">⏮</button>
+        <button class="ico" id="btnPrev" title="한 프레임 뒤로 (←)">◀︎</button>
+        <button class="ico play" id="btnPlay" title="재생 / 멈춤 (Space)">▶</button>
+        <button class="ico" id="btnNext" title="한 프레임 앞으로 (→)">▶︎</button>
+        <button class="ico" id="btnLoop" title="반복 재생">⟲</button>
+        <button class="ico" id="btnBefore" title="보정 전·후 비교 (\) — 누를 때마다 반반 → 보정 전 → 끄기">◐</button>
+        <button class="ico on" id="btnSnap" title="박자·컷 위치에 달라붙기 (N)">⌁</button>
+        <span class="zoomctl" title="화면 확대: Ctrl+휠(마우스 있는 곳 기준), + / − / 0 키. 확대 중에는 빈 곳을 끌거나 휠 버튼·Alt+끌기로 이동">
+          <button class="ico" id="zOut">−</button><button class="zlab" id="zFit">맞춤</button><button class="ico" id="zIn">+</button></span>
+      </div>
+      <div class="tright">
+        <label class="tog" title="레퍼런스 영상과 나란히 비교 (R)"><input type="checkbox" id="chkRef"><span>레퍼런스 비교</span></label>
+        <label class="tog" title="인스타그램 화면에 가려지는 영역 표시 (G)"><input type="checkbox" id="chkSafe"><span>안전 영역</span></label>
+        <label class="vol" title="미리보기 소리 크기">🔊<input type="range" id="monVol" min="0" max="1" step="0.01" value="0.9"></label>
+      </div>
+    </div>
+  </main>
+
+  <aside id="insp">
+    <div class="tabs" id="inspTabs">
+      <button data-tab="shot" class="on">컷</button><button data-tab="color">색</button><button data-tab="text">자막</button><button data-tab="reel">릴스</button>
+    </div>
+    <div id="inspBody"></div>
+    <div id="scopeBox">
+      <div class="scope-head"><span>히스토그램</span><span id="scopeInfo"></span></div>
+      <canvas id="scope" width="300" height="90"></canvas>
+    </div>
+  </aside>
+
+  <section id="timeline">
+    <div class="tl-head">
+      <h2>타임라인</h2>
+      <span class="hint">경계를 끌어 컷 길이를 바꿉니다 · 점선은 레퍼런스 컷 위치</span>
+      <div class="tl-zoom"><button class="ico sm" id="zoomOut">−</button><input type="range" id="tlZoom" min="20" max="400" value="70"><button class="ico sm" id="zoomIn">+</button></div>
+    </div>
+    <div id="tlScroll">
+      <div id="tlInner">
+        <div id="ruler"></div>
+        <div id="tracks"></div>
+        <div id="playhead"><i></i></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="browser" hidden>
+  <div class="br-box">
+    <div class="br-head"><h2>촬영본 전체</h2><div class="seg" id="brFilter"><button data-f="all" class="on">전체</button><button data-f="h">가로</button><button data-f="v">세로</button></div>
+      <span class="hint">마우스를 좌우로 움직이면 훑어보기 · 클릭하면 왼쪽 모니터에서 보기 · 더블클릭하면 고른 컷에 바로 넣기</span><button class="btn sm" id="brClose">닫기 (Esc)</button></div>
+    <div id="brGrid"></div>
+  </div>
+</div>
+<div id="review" hidden>
+  <div class="rv-box">
+    <div class="rv-head"><h2>검수</h2><div id="rvTabs"></div><span class="hint" id="rvInfo"></span><button class="btn sm" id="rvClose">닫기 (Esc)</button></div>
+    <div class="rv-body">
+      <figure><figcaption>완성본</figcaption><video id="rvOut" playsinline></video></figure>
+      <figure><figcaption>레퍼런스</figcaption><video id="rvRef" muted playsinline></video></figure>
+    </div>
+    <div class="rv-ctl"><button class="ico play" id="rvPlay">▶</button><input type="range" id="rvSeek" min="0" max="1000" value="0"><span id="rvTc">00:00.00</span>
+      <label class="tog"><input type="checkbox" id="rvRefSound"><span>레퍼런스 소리로 듣기</span></label></div>
+  </div>
+</div>
+<script src="/web/app.js"></script>
+</body>
+</html>

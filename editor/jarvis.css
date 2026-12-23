@@ -1,0 +1,179 @@
+/* 자비스(JARVIS) 테마 — body.hacker.jarvis 일 때만. 해커 테마(hacker.css·hacker.js)의 계기판을 그대로 쓰고
+   색·글꼴·패널 모양을 홀로그램 HUD 처럼 바꾸고, 미리보기 뒤에 천천히 도는 아크 리액터 고리를 더한다. */
+body.hacker.jarvis {
+  --g: #5ce1ff; --g2: #3fa9d4; --gd: #134a66; --gdd: #061a28; --amb: #ffb547; --red: #ff4d5e; --cy: #b8f3ff;
+  --glow: rgba(92,225,255,.55); --panel: rgba(4,20,32,.72);
+  color: var(--g) !important;
+  font-family: "Bahnschrift", "Segoe UI", "NSN", "PTD", sans-serif !important;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 38%, rgba(40,140,200,.16), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5'%3E%3Cpath d='M14 0l14 8.1v16.2L14 32.4 0 24.3V8.1zM14 32.4v16.1' fill='none' stroke='%2306324a' stroke-width='.6'/%3E%3C/svg%3E"),
+    #01070d !important;
+}
+body.hacker.jarvis * { scrollbar-color: var(--gd) #01070d; }
+body.hacker.jarvis ::selection { background: var(--g); color: #001018; }
+
+/* 글자: 숫자·코드만 고정폭, 나머지는 각진 HUD 글꼴 */
+body.hacker.jarvis .hxBox pre, body.hacker.jarvis #timeLabel, body.hacker.jarvis .seg .tc, body.hacker.jarvis #hxSys { font-family: "Cascadia Mono", Consolas, monospace; }
+body.hacker.jarvis .seg, body.hacker.jarvis .reel .t, body.hacker.jarvis input, body.hacker.jarvis select, body.hacker.jarvis textarea { font-family: "Bahnschrift", "NSN", "PTD", sans-serif; }
+
+/* 버튼·입력: 모서리를 깎은 홀로그램 패널 */
+body.hacker.jarvis button { background: rgba(6,26,40,.8); color: var(--g); border: 1px solid var(--gd); letter-spacing: 1.2px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); transition: all .15s; }
+body.hacker.jarvis button:hover { background: rgba(20,80,110,.55); border-color: var(--g); box-shadow: 0 0 12px var(--glow); color: #fff; }
+body.hacker.jarvis button.primary { background: linear-gradient(180deg, #7fe9ff, #2fb6e6); color: #001520; border-color: var(--g); box-shadow: 0 0 16px var(--glow); font-weight: 600; }
+body.hacker.jarvis input, body.hacker.jarvis select, body.hacker.jarvis textarea { background: rgba(2,14,22,.85); border: 1px solid var(--gd); color: var(--cy); }
+body.hacker.jarvis input:focus, body.hacker.jarvis select:focus, body.hacker.jarvis textarea:focus { outline: 1px solid var(--g); box-shadow: 0 0 10px var(--glow); }
+body.hacker.jarvis input[type=range] { accent-color: var(--g); }
+
+/* 머리줄: 작은 아크 리액터 + 이름 */
+body.hacker.jarvis header { background: linear-gradient(180deg, rgba(8,40,60,.9), rgba(2,12,20,.95)); border-bottom: 1px solid var(--g2) !important; box-shadow: 0 1px 14px rgba(92,225,255,.25); }
+body.hacker.jarvis header b#appName { color: #e6fbff; text-shadow: 0 0 8px var(--g), 0 0 22px rgba(92,225,255,.6); letter-spacing: 3px; font-weight: 300; padding-left: 30px; position: relative; }
+body.hacker.jarvis header b#appName::after { content: ""; animation: none; }
+body.hacker.jarvis header b#appName::before { content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 18%, #9ff0ff 26%, rgba(92,225,255,.25) 46%, transparent 52%), conic-gradient(from 0deg, var(--g) 0 8%, transparent 8% 17%, var(--g) 17% 25%, transparent 25% 34%, var(--g) 34% 42%, transparent 42% 50%, var(--g) 50% 58%, transparent 58% 67%, var(--g) 67% 75%, transparent 75% 84%, var(--g) 84% 92%, transparent 92%);
+  -webkit-mask: radial-gradient(circle, #000 0 50%, transparent 51% 58%, #000 59% 70%, transparent 71%); mask: radial-gradient(circle, #000 0 50%, transparent 51% 58%, #000 59% 70%, transparent 71%);
+  box-shadow: 0 0 12px var(--g); animation: jvSpin 6s linear infinite, jvBreath 3s ease-in-out infinite; }
+body.hacker.jarvis #srcStatus, body.hacker.jarvis #saveState { color: var(--g2); }
+body.hacker.jarvis #hxSys b { color: var(--cy); }
+body.hacker.jarvis #hxRain { opacity: .5; }
+
+/* 패널 공통: 반투명 + 모서리 꺾쇠 */
+body.hacker.jarvis section, body.hacker.jarvis footer, body.hacker.jarvis #tlPane { background: rgba(2,12,20,.55) !important; }
+body.hacker.jarvis .paneHead, body.hacker.jarvis .tabs { background: linear-gradient(90deg, rgba(20,80,110,.35), transparent); border-color: var(--gd); color: #e6fbff; letter-spacing: 2px; }
+body.hacker.jarvis .paneHead::before { content: "◢ "; color: var(--g); }
+body.hacker.jarvis .tabs button.on { background: transparent; color: #fff; box-shadow: inset 0 -2px 0 var(--g), 0 6px 12px -8px var(--g); }
+body.hacker.jarvis #reelList .reel.on { background: linear-gradient(90deg, rgba(92,225,255,.16), transparent); border-left: 2px solid var(--g); box-shadow: none; }
+body.hacker.jarvis #reelList .reel:hover { background: rgba(92,225,255,.07); }
+body.hacker.jarvis .reel .t { color: #dff8ff; }
+body.hacker.jarvis .badge { border-color: var(--gd); color: var(--g2); }
+
+body.hacker.jarvis .hxBox { position: relative; background: var(--panel); border: 1px solid rgba(92,225,255,.22); backdrop-filter: blur(2px);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+body.hacker.jarvis .hxBox::before { content: ""; position: absolute; left: 0; top: 0; width: 26px; height: 2px; background: var(--g); box-shadow: 0 0 8px var(--g); }
+body.hacker.jarvis .hxBox .ttl { color: #e6fbff; letter-spacing: 2px; font-weight: 300; }
+body.hacker.jarvis .hxBox .ttl i { color: var(--amb); }
+body.hacker.jarvis .hxBox pre { color: var(--g2); }
+
+/* 미리보기: 홀로그램 테두리 + 뒤에서 도는 아크 리액터 고리 */
+body.hacker.jarvis #previewPane { background: radial-gradient(ellipse at center, rgba(20,90,130,.25) 0%, transparent 65%) !important; overflow: hidden; }
+body.hacker.jarvis #cv { border: 1px solid rgba(92,225,255,.6); box-shadow: 0 0 0 4px rgba(92,225,255,.06), 0 0 30px rgba(92,225,255,.35); }
+body.hacker.jarvis #canvasWrap::before, body.hacker.jarvis #canvasWrap::after { border-color: var(--g); width: 34px; height: 34px; filter: drop-shadow(0 0 4px var(--g)); }
+#jvReactor { display: none; }
+body.hacker.jarvis #jvReactor { display: block; position: absolute; left: 50%; top: 46%; width: 820px; height: 820px; margin: -410px 0 0 -410px; pointer-events: none; z-index: 0; opacity: .55; }
+body.hacker.jarvis #canvasWrap, body.hacker.jarvis #transport { position: relative; z-index: 1; }
+#jvReactor .r { position: absolute; inset: 0; border-radius: 50%; }
+#jvReactor .r1 { border: 1px dashed rgba(92,225,255,.35); animation: jvSpin 60s linear infinite; }
+#jvReactor .r2 { inset: 40px; border: 2px solid transparent; border-top-color: rgba(92,225,255,.55); border-left-color: rgba(92,225,255,.2); animation: jvSpin 14s linear infinite reverse; }
+#jvReactor .r3 { inset: 90px; background: repeating-conic-gradient(rgba(92,225,255,.4) 0 1.2deg, transparent 1.2deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63% 66%, transparent 67%); mask: radial-gradient(circle, transparent 62%, #000 63% 66%, transparent 67%); animation: jvSpin 40s linear infinite; }
+#jvReactor .r4 { inset: 150px; border: 1px solid rgba(92,225,255,.18); border-right-color: rgba(255,181,71,.55); animation: jvSpin 9s linear infinite; }
+#jvReactor .r5 { inset: 0; background: conic-gradient(from 0deg, transparent 0 82%, rgba(92,225,255,.18) 97%, rgba(92,225,255,.45) 100%);
+  -webkit-mask: radial-gradient(circle, transparent 20%, #000 21% 70%, transparent 71%); mask: radial-gradient(circle, transparent 20%, #000 21% 70%, transparent 71%); animation: jvSpin 5s linear infinite; }
+@keyframes jvSpin { to { transform: rotate(360deg); } }
+@keyframes jvBreath { 50% { box-shadow: 0 0 20px var(--g), 0 0 34px rgba(92,225,255,.5); } }
+
+body.hacker.jarvis #timeLabel { color: #e6fbff; text-shadow: 0 0 8px var(--g); }
+
+/* 타임라인 */
+body.hacker.jarvis #tlPane, body.hacker.jarvis #tlBar { background: rgba(2,10,18,.9) !important; }
+body.hacker.jarvis #tlRuler { background: repeating-linear-gradient(90deg, transparent 0 9px, rgba(92,225,255,.12) 9px 10px); }
+body.hacker.jarvis .tclip { background: linear-gradient(180deg, rgba(30,110,150,.45), rgba(6,30,46,.8)); border: 1px solid rgba(92,225,255,.6); color: #e6fbff; box-shadow: inset 0 0 10px rgba(92,225,255,.2); }
+body.hacker.jarvis .tclip.sel { outline: 1px solid var(--amb); box-shadow: 0 0 14px rgba(255,181,71,.55); }
+body.hacker.jarvis .tsub { background: rgba(4,24,36,.9); border-right: 1px solid var(--gd); color: var(--cy); }
+body.hacker.jarvis .tsub.now { background: rgba(255,181,71,.18); color: #ffe2b0; box-shadow: inset 0 0 0 1px var(--amb); }
+body.hacker.jarvis #tlHead { background: var(--amb); box-shadow: 0 0 10px var(--amb); }
+body.hacker.jarvis #tlHead::before { border-top-color: var(--amb); }
+body.hacker.jarvis .twave { filter: hue-rotate(150deg) saturate(1.4) brightness(1.15); }
+
+/* 받아쓰기 · 원본 */
+body.hacker.jarvis footer { background: rgba(2,10,18,.9) !important; }
+body.hacker.jarvis .seg { color: #9fd6ea; }
+body.hacker.jarvis .seg .tc { color: #2f7d9e; }
+body.hacker.jarvis .seg.cur { background: rgba(92,225,255,.1); color: #fff; box-shadow: inset 2px 0 0 var(--g); }
+body.hacker.jarvis .seg.sel { background: rgba(92,225,255,.22); }
+body.hacker.jarvis #srcVideo { filter: saturate(.6) brightness(.95) sepia(.3) hue-rotate(160deg); border: 1px solid var(--gd); }
+body.hacker.jarvis #nowSub { background: rgba(4,22,34,.85); border: 1px solid rgba(92,225,255,.35); border-left: 3px solid var(--amb); }
+body.hacker.jarvis #nsKo { color: #fff; text-shadow: 0 0 8px var(--glow); }
+body.hacker.jarvis #nsEn { color: var(--g); }
+
+body.hacker.jarvis .hxCur, body.hacker.jarvis .hxPulse { color: var(--g); }
+
+/* ===== 아이언맨 색을 더 드러내기: 빨강(핫로드 레드) + 금색 테두리 ===== */
+body.hacker.jarvis { --ir: #c8202a; --ir2: #7d0d13; --au: #f2b632; --au2: #c98f1d; }
+body.hacker.jarvis header { background: linear-gradient(90deg, #4a070c 0%, #2a0609 14%, rgba(8,32,48,.95) 34%, rgba(4,16,26,.95) 100%); border-bottom: 2px solid var(--au) !important; box-shadow: 0 2px 16px rgba(242,182,50,.25), 0 1px 0 var(--ir2); }
+body.hacker.jarvis header b#appName { color: #ffe9b8; text-shadow: 0 0 8px rgba(242,182,50,.8), 0 0 20px rgba(200,32,42,.6); }
+#jvHelm { display: none; }
+body.hacker.jarvis #jvHelm { display: inline-flex; filter: drop-shadow(0 0 4px rgba(242,182,50,.7)); margin-right: -4px; }
+body.hacker.jarvis #jvHelm .eye { animation: jvEye 3s ease-in-out infinite; }
+@keyframes jvEye { 0%, 100% { fill: #bff6ff; filter: drop-shadow(0 0 2px #5ce1ff); } 50% { fill: #ffffff; filter: drop-shadow(0 0 5px #5ce1ff); } }
+body.hacker.jarvis button.primary { background: linear-gradient(180deg, #ffd76a, #d99a20); color: #3a0508; border-color: var(--au); box-shadow: 0 0 14px rgba(242,182,50,.55); }
+body.hacker.jarvis .paneHead, body.hacker.jarvis .tabs { background: linear-gradient(90deg, rgba(200,32,42,.45), rgba(125,13,19,.15) 40%, transparent); border-bottom: 1px solid rgba(242,182,50,.5) !important; }
+body.hacker.jarvis .paneHead::before { color: var(--au); }
+body.hacker.jarvis .tabs button.on { box-shadow: inset 0 -2px 0 var(--au), 0 6px 12px -8px var(--au); color: #ffe9b8; }
+body.hacker.jarvis #reelList .reel.on { background: linear-gradient(90deg, rgba(200,32,42,.35), rgba(242,182,50,.08) 60%, transparent); border-left: 3px solid var(--au); }
+body.hacker.jarvis .hxBox::before { background: var(--au); box-shadow: 0 0 8px var(--au); }
+body.hacker.jarvis .hxBox::after { content: ""; position: absolute; right: 0; bottom: 0; width: 14px; height: 2px; background: var(--ir); }
+body.hacker.jarvis .hxBox .ttl { color: #ffe9b8; }
+body.hacker.jarvis #cv { border-color: rgba(242,182,50,.7); box-shadow: 0 0 0 3px rgba(200,32,42,.25), 0 0 34px rgba(92,225,255,.35); }
+body.hacker.jarvis #canvasWrap::before { border-color: var(--au); filter: drop-shadow(0 0 5px var(--au)); }
+body.hacker.jarvis #canvasWrap::after { border-color: var(--ir); filter: drop-shadow(0 0 5px var(--ir)); }
+body.hacker.jarvis #jvReactor .r4 { border-right-color: rgba(242,182,50,.75); border-left-color: rgba(200,32,42,.5); }
+body.hacker.jarvis #exportInfo b { color: var(--au); }
+
+/* 조준선 · 록온 */
+#jvRet, #jvLock { display: none; position: absolute; left: 0; top: 0; pointer-events: none; z-index: 4; }
+#jvRet svg { animation: jvSpin 8s linear infinite; filter: drop-shadow(0 0 4px rgba(92,225,255,.8)); }
+#jvRet b { position: absolute; left: 62px; top: 62px; font: 10px Consolas, monospace; color: #ffb547; white-space: nowrap; }
+#jvLock i { position: absolute; width: 26px; height: 26px; border: 2px solid #ff4d5e; filter: drop-shadow(0 0 6px #ff4d5e); animation: jvLockIn .5s ease-out; }
+#jvLock i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; } #jvLock i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+#jvLock i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; } #jvLock i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+#jvLock b { position: absolute; left: 0; top: -16px; font: 10px Consolas, monospace; color: #ff4d5e; letter-spacing: 1px; animation: hxBlink 1s steps(1) infinite; }
+@keyframes jvLockIn { from { transform: scale(1.6); opacity: 0; } }
+
+/* 부팅 화면 */
+#jvBoot { position: fixed; inset: 0; z-index: 10000; background: radial-gradient(circle at 50% 45%, rgba(20,70,100,.92), rgba(1,6,12,.97) 60%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; cursor: pointer; transition: opacity .6s; }
+#jvBoot.out { opacity: 0; }
+#jvBoot .core { position: relative; width: 150px; height: 150px; }
+#jvBoot .core i { position: absolute; inset: 0; border-radius: 50%; }
+#jvBoot .core i:nth-child(1) { background: radial-gradient(circle, #fff 0 14%, #9ff0ff 22%, rgba(92,225,255,.35) 40%, transparent 60%); animation: jvBreath 1.4s ease-in-out infinite; box-shadow: 0 0 60px #5ce1ff; }
+#jvBoot .core i:nth-child(2) { inset: 8px; border: 3px dashed rgba(92,225,255,.8); animation: jvSpin 3s linear infinite; }
+#jvBoot .core i:nth-child(3) { inset: -14px; border: 2px solid transparent; border-top-color: #f2b632; border-bottom-color: #c8202a; animation: jvSpin 1.6s linear infinite reverse; }
+#jvBoot pre { margin: 0; min-width: 520px; font: 15px/1.7 Consolas, monospace; color: #bff6ff; text-shadow: 0 0 8px rgba(92,225,255,.7); white-space: pre; }
+
+/* ---- 슈트 제작실(내보내기 현황) ---- */
+#jvForge { display: none; position: fixed; right: 14px; bottom: 14px; z-index: 900; width: 330px; padding: 10px 12px; color: #cfefff;
+  font: 12px Bahnschrift, "Segoe UI", sans-serif; background: linear-gradient(160deg, rgba(60,8,12,.92), rgba(6,20,32,.94) 55%);
+  border: 1px solid #d9a21b; box-shadow: 0 0 18px rgba(255,77,94,.35), inset 0 0 22px rgba(92,225,255,.12);
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+#jvForge .hd { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+#jvForge .ring { position: relative; width: 60px; height: 60px; flex: none; }
+#jvForge svg { width: 60px; height: 60px; transform: rotate(-90deg); }
+#jvForge .bg { fill: none; stroke: rgba(92,225,255,.15); stroke-width: 5; }
+#jvForge .fg { fill: none; stroke: #ffb547; stroke-width: 5; stroke-dasharray: 157; stroke-dashoffset: 157; transition: stroke-dashoffset .8s; filter: drop-shadow(0 0 4px #ffb547); }
+#jvForge .spin { fill: none; stroke: #5ce1ff; stroke-width: 1.5; stroke-dasharray: 8 6; transform-origin: 30px 30px; }
+#jvForge.busy .spin { animation: jvForgeSpin 2.4s linear infinite; }
+@keyframes jvForgeSpin { to { transform: rotate(360deg); } }
+#jvForge .ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #ffd76a; text-shadow: 0 0 6px #ffb547; }
+#jvForge .t { font-size: 11px; letter-spacing: 2px; color: #ff6b76; }
+#jvForge .t i { font-style: normal; letter-spacing: 0; color: #ffd76a; }
+#jvForge .n { margin-top: 3px; } #jvForge .n b, #jvForge .e b { color: #ffd76a; }
+#jvForge .e { margin-top: 2px; color: #9fdcff; } #jvForge .e span { color: #7fa9c2; }
+#jvForge .er { color: #ff4d5e; }
+#jvForge.busy .t { animation: hxBlink 1.6s steps(1) infinite; }
+#jvForge .ls { margin-top: 8px; display: grid; gap: 6px; }
+#jvForge.min .ls { display: none; }
+#jvForge .it { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: center; }
+#jvForge .mk { font: bold 10px Consolas, monospace; color: #1a0306; background: #d9a21b; padding: 1px 4px; }
+#jvForge .nm { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#jvForge .pc { color: #ffd76a; font-family: Consolas, monospace; }
+#jvForge .bar { grid-column: 1 / -1; height: 4px; background: rgba(92,225,255,.12); }
+#jvForge .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff4d5e, #ffb547); box-shadow: 0 0 6px #ffb547; transition: width .8s; }
+#jvForge .more { color: #7fa9c2; font-size: 11px; }
+
+#jvForge .ring { cursor: zoom-in; }
+
+#jvForgeBtn { display: none; }
+body.jarvis #jvForgeBtn { display: inline-block; margin-left: 6px; padding: 4px 12px; cursor: pointer; font: bold 12px Bahnschrift, sans-serif; letter-spacing: 2px; color: #1a0306;
+  background: linear-gradient(#ffd76a, #d9a21b); border: 1px solid #fff1b8; box-shadow: 0 0 10px rgba(255,181,71,.6); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+body.jarvis #jvForgeBtn:hover { filter: brightness(1.15); box-shadow: 0 0 16px #ffb547; }

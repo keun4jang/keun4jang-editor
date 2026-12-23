@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>릴스 편집기</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hacker.css">
+<link rel="stylesheet" href="jarvis.css">
+<link rel="stylesheet" href="jarvis_forge.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="look" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR id="fR" type="linear" slope="1" intercept="0"/>
+      <feFuncG id="fG" type="linear" slope="1" intercept="0"/>
+      <feFuncB id="fB" type="linear" slope="1" intercept="0"/>
+    </feComponentTransfer>
+    <feComponentTransfer>
+      <feFuncR id="tR" type="table" tableValues="0 1"/>
+      <feFuncG id="tG" type="table" tableValues="0 1"/>
+      <feFuncB id="tB" type="table" tableValues="0 1"/>
+    </feComponentTransfer>
+    <feColorMatrix id="fS" type="saturate" values="1"/>
+  </filter>
+</svg>
+
+<header>
+  <b id="appName">릴스 편집기</b>
+  <span id="srcStatus"></span>
+  <span class="grow"></span>
+  <span id="saveState">불러오는 중…</span>
+  <button id="undoBtn" title="Ctrl+Z">되돌리기</button>
+  <button id="exportBtn" class="primary">이 릴스 내보내기</button>
+</header>
+
+<main>
+  <!-- 왼쪽: 릴스 목록 -->
+  <section id="reelPane">
+    <div class="paneHead">릴스 목록 <button id="addReel">+ 새 릴스</button></div>
+    <div id="reelList"></div>
+  </section>
+
+  <!-- 가운데: 미리보기 -->
+  <section id="previewPane">
+    <div id="canvasWrap"><canvas id="cv" width="540" height="960"></canvas></div>
+    <div id="transport">
+      <button id="playBtn">▶ 재생</button>
+      <span id="timeLabel">0.0 / 0.0초</span>
+      <span class="grow"></span>
+      <span class="meterBox" title="소리 크기(dB). 0dB에 가까울수록 큼, 빨간색은 피크 위험. 흰 선은 최근 최고값"><canvas id="meter" width="170" height="12"></canvas><span id="meterVal">– dB</span></span>
+      <label class="volBox" title="듣기 볼륨(미리보기에서만, 내보내기에는 영향 없음)">🔊 <input type="range" id="monVol" min="0" max="2" step="0.05"> <span id="monVolVal"></span></label>
+      <label><input type="checkbox" id="loopChk"> 반복</label>
+    </div>
+    <div class="hint">화면을 끌면 선택한 클립의 위치, 마우스 휠은 확대 · 스페이스바 재생/일시정지</div>
+  </section>
+
+  <!-- 오른쪽: 속성 -->
+  <section id="propPane">
+    <div id="nowSub"><div class="nsHead"><b>현재 자막</b><span id="nsInfo">-</span></div><textarea id="nsKo" rows="1" placeholder="한글 자막" spellcheck="false"></textarea><textarea id="nsEn" rows="1" placeholder="English" spellcheck="false"></textarea><div class="nsTip">고치면 바로 저장 · Enter = 다 고침 · Tab = 영어 칸 · 고치는 동안 재생바가 움직여도 이 자막을 붙잡아 둠</div></div>
+    <div class="tabs">
+      <button data-tab="tabReel" class="on">릴스</button>
+      <button data-tab="tabClips">클립</button>
+      <button data-tab="tabSubs">자막</button>
+      <button data-tab="tabStyle">스타일</button>
+      <button data-tab="tabFormat">형식</button>
+    </div>
+    <div id="tabReel" class="tab on"></div>
+    <div id="tabClips" class="tab"></div>
+    <div id="tabSubs" class="tab"></div>
+    <div id="tabStyle" class="tab"></div>
+    <div id="tabFormat" class="tab"></div>
+  </section>
+</main>
+
+<!-- 타임라인 (캡컷·프리미어 방식) -->
+<section id="tlPane">
+  <div id="tlBar">
+    <button id="tlSplit" title="재생 위치에서 영상·소리·자막을 한 번에 자르기 (X, S, Ctrl+B)">✂ 자르기 <kbd>X</kbd></button>
+    <button id="tlTrimS" title="재생 위치 앞부분을 잘라내기 (Q)">⇤ 앞 잘라내기 <kbd>Q</kbd></button>
+    <button id="tlTrimE" title="재생 위치 뒷부분을 잘라내기 (W)">⇥ 뒤 잘라내기 <kbd>W</kbd></button>
+    <button id="tlDel" class="danger" title="선택한 클립 지우기 (Delete)">🗑 삭제 <kbd>Del</kbd></button>
+    <label class="inl" title="끌 때 말 사이(단어 경계)에 붙기. Alt 를 누르고 끌면 잠시 끔"><input type="checkbox" id="tlSnap" checked> 단어에 붙기</label>
+    <span id="tlInfo"></span>
+    <span class="grow"></span>
+    <span class="tlHelp">양 끝 끌기=길이 · 가운데 끌기=순서 · Ctrl+휠=확대</span>
+    <button id="tlZout" title="축소 (-)">−</button><input type="range" id="tlZoom" min="1.6" max="6" step="0.01"><button id="tlZin" title="확대 (+)">+</button>
+    <button id="tlFit">전체 보기</button>
+  </div>
+  <div id="tlBody">
+    <div id="tlLabels"><div class="lr"></div><div class="lv">영상</div><div class="la">소리</div><div class="ls">자막</div></div>
+    <div id="tlScroll"><div id="tlInner">
+      <div id="tlRuler"></div>
+      <div class="trk" id="trkV"></div>
+      <div class="trk" id="trkA"></div>
+      <div class="trk" id="trkS"></div>
+      <div id="tlDrop"></div>
+      <div id="tlHead"></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 아래: 원본 + 받아쓰기 -->
+<footer id="sourcePane">
+  <div id="srcLeft">
+    <div class="row">
+      <select id="srcSel"></select>
+      <button id="markIn" title="I">IN [I]</button>
+      <button id="markOut" title="O">OUT [O]</button>
+      <span id="markLabel">IN – / OUT –</span>
+      <button id="addClipBtn" class="primary">구간을 클립으로 추가</button>
+    </div>
+    <video id="srcVideo" controls preload="auto"></video>
+  </div>
+  <div id="srcRight">
+    <div class="row">
+      <input id="search" placeholder="받아쓰기 검색">
+      <span id="searchCount"></span>
+      <label style="display:inline;margin:0"><input type="checkbox" id="showMc"> <span id="mcLabel">진행자 줄도 보기</span></label>
+      <button id="addSelBtn" title="줄을 클릭, Shift+클릭으로 범위 선택">선택한 줄로 클립 추가</button>
+    </div>
+    <div id="transcript"><div class="empty">받아쓰기를 준비하는 중입니다…</div></div>
+  </div>
+</footer>
+
+<div id="pool" style="display:none"></div>
+<script src="app.js"></script>
+<script src="timeline.js"></script>
+<script src="format.js"></script>
+<script src="nowsub.js"></script>
+<script src="hacker.js"></script>
+<script src="jarvis_px.js"></script>
+<script src="jarvis_hud.js"></script>
+<script src="jarvis_forge.js"></script>
+</body>
+</html>
